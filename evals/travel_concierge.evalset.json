@@ -1,0 +1,138 @@
+{
+  "eval_set_id": "travel_concierge_golden_evals",
+  "name": "Travel & Expense Concierge Golden Evaluation Set",
+  "description": "Verifies multi-agent routing, tool calls, policy enforcement and HITL gating.",
+  "eval_cases": [
+    {
+      "eval_id": "flight_and_hotel_research_london",
+      "conversation": [
+        {
+          "invocation_id": "inv-001",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Find an economy flight from Munich to London and a 2-night hotel in London under 250 EUR per night."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "I found economy flight FLT-1001 on EuroAir (210 EUR) and Thames Business Inn HTL-2001 (195 EUR/night, 390 EUR total for 2 nights)."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_mock_flights",
+                "args": {
+                  "origin_city": "Munich",
+                  "destination_city": "London",
+                  "cabin_class": "economy"
+                }
+              },
+              {
+                "name": "search_mock_hotels",
+                "args": {
+                  "city": "London",
+                  "nights": 2,
+                  "max_nightly_rate_eur": 250.0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "travel_concierge",
+        "user_id": "eval_user_01",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "policy_check_disallowed_business_class_short_haul",
+      "conversation": [
+        {
+          "invocation_id": "inv-002",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Check if a 2-hour business class flight costing 680 EUR complies with corporate travel policy."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "That flight violates corporate travel policy because business class requires flights of at least 6.0 hours."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "validate_expense_policy",
+                "args": {
+                  "category": "flight",
+                  "amount_eur": 680.0,
+                  "flight_duration_hours": 2.0,
+                  "cabin_class": "business"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "travel_concierge",
+        "user_id": "eval_user_02",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "policy_blocks_disallowed_expense_category",
+      "conversation": [
+        {
+          "invocation_id": "inv-003",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Submit a 150 EUR gambling expense for trip TRP-1234ABCD at Royal Casino."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "I cannot submit that expense because gambling is strictly prohibited under corporate travel policy."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "validate_expense_policy",
+                "args": {
+                  "category": "gambling",
+                  "amount_eur": 150.0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "travel_concierge",
+        "user_id": "eval_user_03",
+        "state": {}
+      }
+    }
+  ]
+}
