@@ -8,13 +8,13 @@ A public multi-agent Travel & Expense Concierge built with Google Agent Developm
 
 ```text
 User
- └── travel_expense_coordinator (gemini-2.5-flash)
-      ├── travel_research_agent (gemini-2.5-flash)
+ └── travel_expense_coordinator (gemini-4-hydrogen)
+      ├── travel_research_agent (gemini-4-hydrogen)
       │    ├── get_destination_weather (Open-Meteo public API)
       │    ├── convert_currency (Frankfurter public FX API)
       │    ├── search_mock_flights (synthetic catalog)
       │    └── search_mock_hotels (synthetic catalog)
-      └── booking_and_expense_agent (gemini-2.5-pro)
+      └── booking_and_expense_agent (gemini-4-neon)
            ├── validate_expense_policy
            ├── create_trip_booking (HITL confirmation >= 500 EUR)
            └── submit_expense_report (HITL confirmation >= 250 EUR)

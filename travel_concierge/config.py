@@ -27,8 +27,8 @@ class Settings(BaseSettings):
     app_name: str = Field(default="travel_concierge")
 
     # Strategic model routing: Flash for routing/API lookups, Pro for planning/policy reasoning
-    fast_model: str = Field(default="gemini-2.5-flash", alias="FAST_MODEL")
-    reasoning_model: str = Field(default="gemini-2.5-pro", alias="REASONING_MODEL")
+    fast_model: str = Field(default="gemini-4-hydrogen", alias="FAST_MODEL")
+    reasoning_model: str = Field(default="gemini-4-neon", alias="REASONING_MODEL")
 
     # Google Cloud project / deployment settings
     gcp_project_id: str | None = Field(default=None, alias="GCP_PROJECT_ID")
